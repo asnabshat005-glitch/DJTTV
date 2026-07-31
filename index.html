@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشيماء بمكة – خدمات احترافية</title>
+  <meta name="description" content="الشيماء بمكة – خدمات احترافية متميزة في مكة المكرمة" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:   #c8962a;
+      --gold2:  #f0c850;
+      --dark:   #0d0d1a;
+      --card:   #13132a;
+      --text:   #f0ede5;
+      --muted:  #a89f8c;
+      --green:  #25D366;
+      --blue:   #0078ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ─── Background pattern ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,150,42,.18) 0%, transparent 70%),
+        repeating-linear-gradient(135deg, transparent 0 40px, rgba(200,150,42,.03) 40px 41px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px 16px 120px;
+    }
+
+    /* ─── Header badge ─── */
+    .badge-top {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .badge-top span {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      color: #0d0d1a;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 4px 18px;
+      border-radius: 30px;
+      letter-spacing: .5px;
+    }
+
+    /* ─── Logo / Brand ─── */
+    .brand {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .brand-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 30px rgba(200,150,42,.4);
+    }
+    .brand h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .brand .city {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .brand .city::before { content: '📍'; font-size: .9rem; }
+
+    /* ─── Offer banner ─── */
+    .offer-banner {
+      background: linear-gradient(135deg, #1a1a35, #22223d);
+      border: 1px solid rgba(200,150,42,.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      margin: 16px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-banner::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -40px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(200,150,42,.15), transparent 70%);
+      pointer-events: none;
+    }
+    .offer-banner .label {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .offer-banner .price {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--gold2);
+      line-height: 1;
+    }
+    .offer-banner .price sub {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .offer-banner .note {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── Card section ─── */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(200,150,42,.2);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-title .icon { font-size: 1.1rem; }
+
+    /* ─── Services grid ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .service-item {
+      background: rgba(200,150,42,.08);
+      border: 1px solid rgba(200,150,42,.18);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      transition: background .2s, transform .15s;
+    }
+    .service-item:hover { background: rgba(200,150,42,.15); transform: translateY(-2px); }
+    .service-item .s-icon { font-size: 1.5rem; margin-bottom: 5px; }
+    .service-item .s-name { font-size: .83rem; font-weight: 600; color: var(--text); }
+
+    /* ─── Features list ─── */
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .88rem;
+      color: var(--text);
+    }
+    .feature-list li .check {
+      width: 22px; height: 22px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .65rem;
+      color: #0d0d1a;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ─── Contact number ─── */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(200,150,42,.12), rgba(200,150,42,.05));
+      border: 1px solid rgba(200,150,42,.3);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .contact-box .c-label { font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
+    .contact-box .c-number {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold2);
+      letter-spacing: 2px;
+      direction: ltr;
+      display: block;
+    }
+
+    /* ─── CTA buttons ─── */
+    .cta-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 10px;
+      border-radius: 14px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, filter .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-call {
+      background: linear-gradient(135deg, #0055cc, var(--blue));
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(0,120,255,.3);
+    }
+    .btn-call:hover { filter: brightness(1.1); box-shadow: 0 8px 28px rgba(0,120,255,.45); }
+    .btn-wa {
+      background: linear-gradient(135deg, #1aab54, var(--green));
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(37,211,102,.3);
+    }
+    .btn-wa:hover { filter: brightness(1.1); box-shadow: 0 8px 28px rgba(37,211,102,.45); }
+    .btn svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    /* ─── Divider ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 14px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(200,150,42,.2);
+    }
+
+    /* ─── Floating circular buttons ─── */
+    .fab-group {
+      position: fixed;
+      left: 16px;
+      bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+    .fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(0,0,0,.4);
+      transition: transform .15s, box-shadow .2s;
+    }
+    .fab:hover { transform: scale(1.1); }
+    .fab:active { transform: scale(.95); }
+    .fab-wa { background: var(--green); }
+    .fab-call { background: var(--blue); }
+    .fab svg { width: 26px; height: 26px; fill: #fff; }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 10px 0 6px;
+    }
+    .footer .designer-label {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .footer .designer-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .footer .designer-link:hover { color: var(--gold2); text-decoration: underline; }
+    .footer .copy {
+      font-size: .72rem;
+      color: rgba(168,159,140,.5);
+      margin-top: 4px;
+    }
+
+    /* ─── Pulse animation for floating buttons ─── */
+    @keyframes pulse-green {
+      0%   { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
+      70%  { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+    @keyframes pulse-blue {
+      0%   { box-shadow: 0 0 0 0 rgba(0,120,255,.55); }
+      70%  { box-shadow: 0 0 0 14px rgba(0,120,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,120,255,0); }
+    }
+    .fab-wa  { animation: pulse-green 2s infinite; }
+    .fab-call { animation: pulse-blue 2s infinite 1s; }
+
+    /* ─── Responsive tweaks ─── */
+    @media (max-width: 360px) {
+      .brand h1 { font-size: 1.65rem; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- TikTok Pixel: replace TIKTOK_PIXEL_ID_HERE with the actual Pixel ID -->
+  <script>
+    (function (w, d, t) {
+      "use strict";
+
+      var PIXEL_ID = "TIKTOK_PIXEL_ID_HERE";
+
+      if (!PIXEL_ID || PIXEL_ID === "TIKTOK_PIXEL_ID_HERE") {
+        console.warn("[TikTok Pixel] Add the real Pixel ID instead of TIKTOK_PIXEL_ID_HERE.");
+        return;
+      }
+
+      if (w.__TIKTOK_BASE_PIXEL_INSTALLED__) {
+        return;
+      }
+      w.__TIKTOK_BASE_PIXEL_INSTALLED__ = true;
+
+      w.TiktokAnalyticsObject = t;
+      var ttq = w[t] = w[t] || [];
+
+      ttq.methods = [
+        "page", "track", "identify", "instances", "debug", "on", "off",
+        "once", "ready", "alias", "group", "enableCookie", "disableCookie",
+        "holdConsent", "revokeConsent", "grantConsent"
+      ];
+
+      ttq.setAndDefer = function (object, method) {
+        object[method] = function () {
+          object.push([method].concat(Array.prototype.slice.call(arguments, 0)));
+        };
+      };
+
+      for (var i = 0; i < ttq.methods.length; i++) {
+        ttq.setAndDefer(ttq, ttq.methods[i]);
+      }
+
+      ttq.instance = function (pixelId) {
+        var instance = ttq._i[pixelId] || [];
+        for (var j = 0; j < ttq.methods.length; j++) {
+          ttq.setAndDefer(instance, ttq.methods[j]);
+        }
+        return instance;
+      };
+
+      ttq.load = function (pixelId, options) {
+        var scriptUrl = "https://analytics.tiktok.com/i18n/pixel/events.js";
+        var script = d.createElement("script");
+        var firstScript = d.getElementsByTagName("script")[0];
+
+        ttq._i = ttq._i || {};
+        ttq._i[pixelId] = [];
+        ttq._i[pixelId]._u = scriptUrl;
+        ttq._t = ttq._t || {};
+        ttq._t[pixelId] = +new Date();
+        ttq._o = ttq._o || {};
+        ttq._o[pixelId] = options || {};
+
+        script.type = "text/javascript";
+        script.async = true;
+        script.src = scriptUrl + "?sdkid=" + encodeURIComponent(pixelId) + "&lib=" + encodeURIComponent(t);
+        firstScript.parentNode.insertBefore(script, firstScript);
+      };
+
+      ttq.load(PIXEL_ID);
+      ttq.page();
+    })(window, document, "ttq");
+  </script>
+
+</head>
+<body>
+
+  <!-- ── Floating buttons ── -->
+  <div class="fab-group">
+    <a class="fab fab-wa" href="https://wa.me/966550384058" target="_blank" rel="noopener" aria-label="واتساب">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.065-1.114l-.291-.173-3.018.791.805-2.935-.19-.302A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+      </svg>
+    </a>
+    <a class="fab fab-call" href="tel:0550384058" data-tiktok-call aria-label="اتصال">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="container">
+
+    <!-- Badge -->
+    <div class="badge-top"><span>✨ خدمات موثوقة في مكة المكرمة ✨</span></div>
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">👑</div>
+      <h1>الشيماء</h1>
+      <div class="city">مكة المكرمة</div>
+    </div>
+
+    <!-- Offer banner -->
+    <div class="offer-banner">
+      <div class="label">أسعار تنافسية تبدأ من</div>
+      <div class="price">150 <sub>ريال</sub></div>
+      <div class="note">عروض خاصة للعملاء الجدد 🎉</div>
+    </div>
+
+    <!-- Services -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🛎️</span> خدماتنا</div>
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="s-icon">🏠</div>
+          <div class="s-name">تنظيف المنازل</div>
+        </div>
+        <div class="service-item">
+          <div class="s-icon">✨</div>
+          <div class="s-name">تنظيف عميق</div>
+        </div>
+        <div class="service-item">
+          <div class="s-icon">🛋️</div>
+          <div class="s-name">تنظيف المفروشات</div>
+        </div>
+        <div class="service-item">
+          <div class="s-icon">🏢</div>
+          <div class="s-name">تنظيف الشقق</div>
+        </div>
+        <div class="service-item">
+          <div class="s-icon">🪟</div>
+          <div class="s-name">تنظيف الزجاج</div>
+        </div>
+        <div class="service-item">
+          <div class="s-icon">🌟</div>
+          <div class="s-name">خدمات VIP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="card">
+      <div class="card-title"><span class="icon">⭐</span> لماذا تختارنا؟</div>
+      <ul class="feature-list">
+        <li><span class="check">✓</span>فريق عمل محترف ومدرّب بدقة عالية</li>
+        <li><span class="check">✓</span>استخدام منتجات تنظيف آمنة وصديقة للبيئة</li>
+        <li><span class="check">✓</span>خدمة متاحة على مدار الساعة طوال الأسبوع</li>
+        <li><span class="check">✓</span>ضمان جودة الخدمة أو الإعادة مجاناً</li>
+        <li><span class="check">✓</span>أسعار تنافسية بدون رسوم خفية</li>
+        <li><span class="check">✓</span>تواصل سريع والاستجابة في أقل من 30 دقيقة</li>
+      </ul>
+    </div>
+
+    <!-- Contact number -->
+    <div class="contact-box">
+      <div class="c-label">📞 رقم التواصل</div>
+      <a class="c-number" href="tel:0550384058" data-tiktok-call>0550384058</a>
+    </div>
+
+    <!-- CTA buttons -->
+    <div class="divider">تواصل معنا الآن</div>
+    <div class="cta-buttons">
+      <a class="btn btn-call" href="tel:0550384058" data-tiktok-call>
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        اتصل الآن
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/966550384058" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.065-1.114l-.291-.173-3.018.791.805-2.935-.19-.302A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+        واتساب
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="designer-label">تم التصميم بواسطة</div>
+      <a class="designer-link" href="https://wa.me/201029095046" target="_blank" rel="noopener">م. نجوي إبراهيم</a>
+      <div class="copy">© 2025 الشيماء بمكة – جميع الحقوق محفوظة</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Smooth entrance animation
+    document.addEventListener('DOMContentLoaded', function () {
+      const els = document.querySelectorAll('.brand, .offer-banner, .card, .contact-box, .cta-buttons, .footer');
+      els.forEach(function (el, i) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity .5s ease ' + (i * 0.08) + 's, transform .5s ease ' + (i * 0.08) + 's';
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }, 60);
+        });
+      });
+    });
+  </script>
+
+  <!-- TikTok Contact event: one genuine call-button click per browser tab session -->
+  <script>
+    (function () {
+      "use strict";
+
+      if (window.__TIKTOK_CALL_TRACKING_INSTALLED__) {
+        return;
+      }
+      window.__TIKTOK_CALL_TRACKING_INSTALLED__ = true;
+
+      var SENT_KEY = "tiktok_contact_event_sent_v2";
+      var EVENT_ID_KEY = "tiktok_contact_event_id_v2";
+      var memoryStore = {};
+
+      function safeGet(key) {
+        try {
+          return window.sessionStorage.getItem(key);
+        } catch (error) {
+          return memoryStore[key] || null;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.sessionStorage.setItem(key, value);
+        } catch (error) {
+          memoryStore[key] = value;
+        }
+      }
+
+      function createEventId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+
+        return "call_" + Date.now() + "_" + Math.random().toString(36).slice(2, 14);
+      }
+
+      function getEventId() {
+        var eventId = safeGet(EVENT_ID_KEY);
+
+        if (!eventId) {
+          eventId = createEventId();
+          safeSet(EVENT_ID_KEY, eventId);
+        }
+
+        return eventId;
+      }
+
+      function findCallLink(target) {
+        if (!target || !(target instanceof Element)) {
+          return null;
+        }
+
+        return target.closest('a[href^="tel:"], [data-tiktok-call]');
+      }
+
+      document.addEventListener("click", function (event) {
+        // Ignore clicks generated by JavaScript or testing scripts.
+        if (!event.isTrusted) {
+          return;
+        }
+
+        var callLink = findCallLink(event.target);
+
+        if (!callLink) {
+          return;
+        }
+
+        // Only one Contact event per browser-tab session.
+        if (safeGet(SENT_KEY) === "1") {
+          console.info("[TikTok Pixel] Contact was already recorded in this session.");
+          return;
+        }
+
+        if (!window.ttq || typeof window.ttq.track !== "function") {
+          console.warn("[TikTok Pixel] Pixel is unavailable, so Contact was not sent.");
+          return;
+        }
+
+        var eventId = getEventId();
+
+        try {
+          window.ttq.track(
+            "Contact",
+            {},
+            { event_id: eventId }
+          );
+
+          safeSet(SENT_KEY, "1");
+
+          console.info(
+            "[TikTok Pixel] Contact sent once for a genuine phone-link click.",
+            eventId
+          );
+        } catch (error) {
+          console.error("[TikTok Pixel] Contact event failed:", error);
+        }
+      }, true);
+    })();
+  </script>
+
+</body>
+</html>
